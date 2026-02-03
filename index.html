@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(45deg,#ff758c,#ff7eb3,#ffb199);
+}
+
+h1{
+margin-top:80px;
+color:white;
+}
+
+#msg{
+color:white;
+margin-top:15px;
+font-size:18px;
+height:30px;
+}
+
+/* buttons */
+button{
+position:absolute;
+border:none;
+border-radius:14px;
+cursor:pointer;
+}
+
+#yes{
+padding:15px 30px;
+font-size:18px;
+background:#00c853;
+color:white;
+left:35%;
+top:60%;
+}
+
+#no{
+padding:7px 12px;
+font-size:12px;
+background:#ff1744;
+color:white;
+left:60%;
+top:60%;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+animation:f 5s linear infinite;
+}
+
+@keyframes f{
+from{transform:translateY(100vh)}
+to{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Fatema ❤️<br>Will you be my Valentine?</h1>
+<div id="msg"></div>
+
+<button id="yes" onclick="yesClick()">YES 💖</button>
+<button id="no" onclick="noClick()">NO 😜</button>
+
+<!-- music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8f1b6fd.mp3">
+</audio>
+
+<script>
+let noBtn=document.getElementById("no");
+let msg=document.getElementById("msg");
+
+let texts=[
+"Why no? 🥺",
+"Think again na ❤️",
+"Please Fatema 😭",
+"Mat kar yaar 😩",
+"Last chance... warna pakad lunga 😂"
+];
+
+let count=0;
+
+/* NO click logic */
+function noClick(){
+
+  // show different messages
+  if(count < texts.length){
+    msg.innerHTML=texts[count];
+    count++;
+  }
+
+  // move button
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+}
+
+/* YES click */
+function yesClick(){
+  document.body.innerHTML=
+  "<h1 style='margin-top:120px;color:white;font-size:34px'>Yayyyy ❤️<br>Fatema said YES! 💍😍<br>I Love You So Much ❤️</h1>";
+
+  // heart rain
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.style.position="absolute";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize="30px";
+    h.style.animation="f 4s linear";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },150);
+}
+
+/* floating hearts always */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},250);
+</script>
+
+</body>
+</html>
